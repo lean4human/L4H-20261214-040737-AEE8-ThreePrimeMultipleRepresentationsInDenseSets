@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-040737-AEE8-ThreePrimeMultipleRepresentationsInDenseSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "941f4b65280e443b3c8fd402316b88d8d04f9149405bbf9eff79691f9ff9a5d1",
+      "source": {
+        "revision": "479e1f36b6129dcd17313fa949640a599b1597cd",
+        "path": "README.md",
+        "sha256": "dbc44f3ac7258c2fe183faaae45ef0f0887cca25711f40173770541a80b7ffd9",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and Results on Combinatorial Number Theory (1973), Section 4, printed p. 124, second paragraph, the question about at least three representations.",
+        "prior_credit": "Paul Erdős posed the question in the 1973 chapter and credited I. Ruzsa with the counterexample in equation (4.4). Erdős had already recorded a positive-upper-density example with at most two representations in 1970. In the same 1970 section Erdős gave a sufficient reciprocal-sum condition for any fixed number of representations."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $c>0$, does there exist a nonnegative integer $n_0$ such that for every integer $n>n_0$ and every set $A\\subseteq\\{1,\\ldots,n-1\\}$ with $|A|>cn$, there is a positive integer $m$ with at least three distinct representations $m=pa$, where $p$ is prime and $a\\in A$?",
+          "title": "Three prime multiple representations in dense sets",
+          "value": "The formal statement fixes a threshold that depends only on the density parameter and counts three different representations of one integer by prime multipliers."
+        },
+        "zh": {
+          "statement": "对每个实数 $c>0$，是否存在非负整数 $n_0$，使得对每个整数 $n>n_0$ 及每个满足 $|A|>cn$ 的集合 $A\\subseteq\\{1,\\ldots,n-1\\}$，都存在正整数 $m$，使 $m=pa$ 至少有三种不同表示，其中 $p$ 是素数且 $a\\in A$？",
+          "title": "稠密整数集中的三种素数倍数表示",
+          "value": "形式化目标明确了规模阈值只依赖密度参数，并要求同一个整数有三种互不相同的素数倍数表示。"
+        }
+      }
+    }
+  }
 }
