@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "941f4b65280e443b3c8fd402316b88d8d04f9149405bbf9eff79691f9ff9a5d1",
-      "source": {
-        "revision": "5df901e57110a328c2c23bf8cad1e99ab08232d2",
-        "path": "README.md",
-        "sha256": "d2cef9c6f4b05cb6451bd75b3462b0ea3fc3187a77ab1d7359934c0a09ec5767",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Problems and Results on Combinatorial Number Theory (1973), Section 4, printed p. 124, second paragraph, the question about at least three representations.",
-        "prior_credit": "Paul Erdős posed the question in the 1973 chapter and credited I. Ruzsa with the counterexample in equation (4.4). Erdős had already recorded a positive-upper-density example with at most two representations in 1970. In the same 1970 section Erdős gave a sufficient reciprocal-sum condition for any fixed number of representations."
-      },
       "reading": {
         "en": {
           "statement": "For every real $c>0$, does there exist a nonnegative integer $n_0$ such that for every integer $n>n_0$ and every set $A\\subseteq\\{1,\\ldots,n-1\\}$ with $|A|>cn$, there is a positive integer $m$ with at least three distinct representations $m=pa$, where $p$ is prime and $a\\in A$?",
@@ -35,7 +23,43 @@
           "title": "稠密整数集中的三种素数倍数表示",
           "value": "形式化目标明确了规模阈值只依赖密度参数，并要求同一个整数有三种互不相同的素数倍数表示。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "当 n=1 时可选区间为空。c≥1 时 |A|≤n−1 使密度前提不成立。等于 cn 的集合、n=n₀ 及元素 n 均处于严格边界之外。三个不同表示可以从更多表示中选出。",
+        "correspondence": {
+          "conclusion": "存在同一个正整数 m 和三组表示。Lean 将三组按素数严格递增排列，并逐一检查三个乘积都等于 m。题面允许多于三组，并允许 m 大于 n。",
+          "correspondence": "固定 m 后，乘法消去表明同素数对应同元素，同元素对应同素数。因此三组不同数对当且仅当可重排成三个严格递增的素数及其配对元素。Lean 定义保存原问的正向命题，Ruzsa 的反例证明其否定。",
+          "definitions": "递增正整数列与其元素构成的 Finset 双向对应。Finset.Ico 1 n 表示左闭右开的自然数区间。固定正整数 m 时，一组表示由素数 p 与集合元素 a 组成，且 pa=m。",
+          "hypotheses": "正实数 c 确定一个统一阈值，任取超过阈值的 n 和区间内的 A，再在实数中检查严格不等式 cn<|A|。素数性与集合成员资格约束各组结论见证。",
+          "reviewer": "site-review-flWxJFLhcLq9xQsTT-h_Qe6TGM4l35YqPHM6dhu3-MM",
+          "scope": "1973 年式 (4.4) 覆盖三种素数倍数表示的完整全称保证。1964 年印本第 646 页的主问及 1973 年同页首段讨论一般的两两最小公倍数三元组。1970 年式 (19) 的加权充分条件和 1973 年式 (4.5) 后的改进问各有独立范围。",
+          "source_statement": "Erdős 1973 年章节第 4 节印本第 124 页第二段起首先设递增正整数列的末项小于 n 且长度 k 严格大于 cn，再问某个 m 能否有至少三组素数倍数表示。全称正密度和充分大的 n 沿用紧邻首段语境。中英冻结题面均将这些量词写全。"
+        },
+        "dependencies": "冻结 Lean 文件仅导入 Mathlib。语义对应使用自然数的有限区间、素数、实数强制转换、正因子乘法消去及自然数全序。反例的密度与素因子论证属于文献证据，站内证明验收须用同一冻结目标的正式 CI 回执和交付产物。",
+        "domains": "c 取实数。n₀ 取非负整数，n>n₀ 将题面可能出现的整数 n 限为正数。m、素数和区间元素用自然数表达，其正性分别由 0<m、素数性以及区间下界保证。",
+        "evidence": {
+          "audit_sha256": "2acefc7093dbd627f95eccc55541e9560ed1d202ece3b0c900ee97a2d8e9efb6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9d60b68d589efe1d2e56dcac1df3354a8f6d2316cd484f71ae1cf72f5accec4"
+        },
+        "nonvacuity": "取 c=1/2，n>2 时全集 {1,…,n−1} 已满足严格密度条件。Ruzsa 构造提供同一个正 c 和任意大的合法截点与集合，因此实际触发要否证的全称要求。",
+        "preparer": "site-publication-5df901e57110a328c2c23bf8cad1e99ab08232d2",
+        "reviewer": "site-review-flWxJFLhcLq9xQsTT-h_Qe6TGM4l35YqPHM6dhu3-MM",
+        "source_sha256": "d2cef9c6f4b05cb6451bd75b3462b0ea3fc3187a77ab1d7359934c0a09ec5767",
+        "target_digest": "941f4b65280e443b3c8fd402316b88d8d04f9149405bbf9eff79691f9ff9a5d1"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and Results on Combinatorial Number Theory (1973), Section 4, printed p. 124, second paragraph, the question about at least three representations.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the 1973 chapter and credited I. Ruzsa with the counterexample in equation (4.4). Erdős had already recorded a positive-upper-density example with at most two representations in 1970. In the same 1970 section Erdős gave a sufficient reciprocal-sum condition for any fixed number of representations.",
+        "revision": "5df901e57110a328c2c23bf8cad1e99ab08232d2",
+        "sha256": "d2cef9c6f4b05cb6451bd75b3462b0ea3fc3187a77ab1d7359934c0a09ec5767"
+      },
+      "state": "ready",
+      "target_digest": "941f4b65280e443b3c8fd402316b88d8d04f9149405bbf9eff79691f9ff9a5d1"
     }
   }
 }
