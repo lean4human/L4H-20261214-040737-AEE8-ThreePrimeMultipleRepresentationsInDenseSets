@@ -1,3 +1,19 @@
+# Three prime multiple representations in dense sets
+
+## Original statement
+
+For every real $c>0$, does there exist a nonnegative integer $n_0$ such that for every integer $n>n_0$ and every set $A\subseteq\{1,\ldots,n-1\}$ with $|A|>cn$, there is a positive integer $m$ with at least three distinct representations $m=pa$, where $p$ is prime and $a\in A$?
+
+## Source or original work
+
+Paul Erdős, Problems and Results on Combinatorial Number Theory, in A Survey of Combinatorial Theory (1973), pp. 117–138. Section 4, printed p. 124, second paragraph.
+
+## Definitions and assumptions
+
+The threshold $n_0$ may depend on $c$ and applies to all such $A$ and $n$. For a fixed $m$, a representation is a pair $(p,a)$ with $p$ prime, $a\in A$, and $pa=m$. Two representations are distinct exactly when their prime factors $p$ differ, equivalently when their elements $a$ differ. The integer $m$ is unrestricted above.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
