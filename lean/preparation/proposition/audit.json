@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "c=0 与负 c 不触发阈值义务。c≥1 仍在全称范围内，但严格密度前提无可行集合。",
+      "clause": "density-parameter",
+      "conclusion": "阈值须对选定 c 下所有足够大的截点和所有满足密度条件的集合统一有效。",
+      "definitions": "Lean 的 ℝ 表示实数，0<c 与两语题面的 c>0 采用同一个严格比较。",
+      "dependencies": "实数序和自然数计数经实数转换后进入同一个比较。此层无需引入任何渐近密度定义。",
+      "hypotheses": "只有 c>0 时后继阈值义务才被触发。原文正密度语境与相邻首段的 n₀(c) 支持该前提。",
+      "nonvacuity": "例如 c=1/2 时，任取 n>2，全集的 n−1 个元素已严格超过 n/2。",
+      "quantifiers": "最外层对每个实数 c 作全称量化，随后才选阈值。全称命题的否证可以固定单个正 c。",
+      "scope_and_credit": "1973 年 Erdős 使用 k>cn 提问。Ruzsa 的反例在固定正密度参数上击破该全称。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=n₀ 被排除。任何有限阈值之后都有自然数，改用最终包含端点的阈值也只需平移一格。",
+      "clause": "uniform-threshold",
+      "conclusion": "同一 n₀ 须适用于该 c 下所有足够大的截点，并保证各截点处全部合格集合。",
+      "definitions": "非负整数 n₀ 和严格不等式 n>n₀ 使每个允许的整数 n 皆可用自然数表示。",
+      "dependencies": "自然数顺序与自然数在整数中的嵌入足以处理题面“整数 n”与 Lean 自然数域的转换。",
+      "hypotheses": "只对严格超过阈值的 n 要求结论。A 的区间和密度条件分别在 n 取定后检查。",
+      "nonvacuity": "对每个 n₀ 可取 n>max(n₀,2)，并在 c=1/2 时用整个正整数区间满足前提。",
+      "quantifiers": "n₀ 在 c 固定后、n 与 A 选定前存在，后接任意自然数 n 和任意合格集合。",
+      "scope_and_credit": "阈值语境见 1973 年第 124 页紧邻首段。1970 年的正上密度例已提供任意大截点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 在 n>1 时可用，0 和 n 始终被排除。n=1 时区间为空，无法满足正密度。",
+      "clause": "finite-interval",
+      "conclusion": "后续三个表示的集合元素须来自这个 A，故相同的元素可用范围贯穿前提和结论。",
+      "definitions": "Finset.Ico 1 n 的成员恰为 1≤a<n。递增正整数列可遗忘顺序，也可从有限集唯一升序列出。",
+      "dependencies": "有限集无重复，基数等于对应严格递增序列长度 k，自然数半开区间固定两个端点。",
+      "hypotheses": "每个 a 必须属于从 1 到 n−1 的区间。1973 年第二段明确写 aₖ<n，密度独立检查。",
+      "nonvacuity": "当 n 大于二时，全集即合规的 Finset。Ruzsa 使用上半区间内的元素，同样满足该子集前提。",
+      "quantifiers": "在 c、n₀ 和 n 的外层绑定下，A 遍取该截点的全部 Finset，随后以子集关系限制。",
+      "scope_and_credit": "1973 年素数倍数问使用严格上端点。紧邻的最小公倍数主问印有闭上端点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集在 c>0 及 n>n₀≥0 时无法通过比较。c≥1 也因最多 n−1 个元素而无法通过。",
+      "clause": "strict-cardinality",
+      "conclusion": "一旦区间与密度两项成立，必须能在该 A 中选出同一乘积的三组不同表示。",
+      "definitions": "A.card 是元素个数，和 n 一起转换到实数。Lean 的 c*n<|A| 是题面的 |A|>cn。",
+      "dependencies": "此条件用等权基数。1970 年式 (19) 的元素倒数和是另一项假设，不进入该比较。",
+      "hypotheses": "严格比较要求超过 cn，恰等于时免除当前 A 的结论义务。区间前提照常适用。",
+      "nonvacuity": "若 Ruzsa 的集合自然密度为 d>0，上半区间截集大小为 (d/2+o(1))n，取 c=d/4 留出严格余量。",
+      "quantifiers": "对每个已选定的 n 和 A 检查密度，外层预先固定的 c 在所有比较中保持相同。",
+      "scope_and_credit": "原问的 k>cn 与 Lean 的严格实数不等式一致。1970 年正上密度例亦可选较小正 c 以保留严格余量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 不在候选范围。m=1 虽为正数，却因素数至少为 2 且 a≥1 而无任何表示。",
+      "clause": "common-product",
+      "conclusion": "三个正整数乘积都等于 m，准确表达 Erdős 所问某个 m 的解数。",
+      "definitions": "m 是正自然数，三个乘积等式的右端都绑定到该 m，所以表示属于同一整数。",
+      "dependencies": "该层只用自然数乘法与正性。是否存在三组要合并检查成员、素数、次序和等式各项。",
+      "hypotheses": "m 只有正性约束。区间和密度只施加于 n 和 A，既无 m≤n 也无 m≤n² 的要求。",
+      "nonvacuity": "n=16 且 A={6,10,15} 时，以 c=1/8 满足密度，m=30 有三组表示并且大于 n。",
+      "quantifiers": "每个合格集合只需存在一个 m。六个因子见证与 m 在同一个存在范围内选取。",
+      "scope_and_credit": "1973 年原问对 m 无上界。1970 年式 (19) 的具体求和论证可给出小于 x² 的见证，属于加权结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "aᵢ=1 可在 A 包含 1 时参与，pᵢ=1 被排除。题面及 Lean 均允许 pᵢ 整除自己的 aᵢ。",
+      "clause": "admissible-pairs",
+      "conclusion": "只有素数乘以集合内元素并等于共同 m 的数对才计为一组表示，三组各自通过此检查。",
+      "definitions": "Nat.Prime 要求每个 pᵢ 为自然数素数，成员式逐一要求每个 aᵢ 属于同一个 A。",
+      "dependencies": "Mathlib 的 Nat.Prime 和 Finset 成员关系承载这两项定义。对应元素的正性沿用区间前提。",
+      "hypotheses": "A 的半开区间下界推出每个 aᵢ 为正，素数性推出每个 pᵢ 至少为二。",
+      "nonvacuity": "以 m=30 为例，三个素数 2、3、5 对应集合元素 15、10、6，逐对满足成员及素数条件。",
+      "quantifiers": "三组分别存在，各有独立的 aᵢ 和 pᵢ，并共享在这些见证之前绑定的 m。",
+      "scope_and_credit": "1973 年原问括注 p prime。原文随后讨论推出最小公倍数关系，该讨论未给题问添加互素条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰有两组时无法取得三个严格有序素数。恰有三组或更多时任取三组均可排序成为见证。",
+      "clause": "three-distinct-representations",
+      "conclusion": "p₁<p₂<p₃ 及三条乘积等式等价于至少三组不同表示。外部完整解答应证明该命题的否定。",
+      "definitions": "固定正 m 后，正乘法消去使素数相同等价于对应元素相同。三组数对互异等价于素数互异。",
+      "dependencies": "只需正自然数乘法消去和全序。由两不同素数互素还可推出对应元素的最小公倍数等于 m。",
+      "hypotheses": "严格次序约束三个素数且各组都要满足同一个乘积等式。自然数全序允许对任意三组重排。",
+      "nonvacuity": "m=30 对 A={6,10,15} 给出严格有序的三组。Ruzsa 构造则对所有 m 同时将上限控制为两组。",
+      "quantifiers": "从至少三组表示任选三组，然后连同其对应元素一起按素数排序。顺序处在见证内部。",
+      "scope_and_credit": "1973 年式 (4.4) 署名 I. Ruzsa 并覆盖全部乘积。固定的 Erdős 536 结论要求一般的等最小公倍数三元组。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9d60b68d589efe1d2e56dcac1df3354a8f6d2316cd484f71ae1cf72f5accec4",
+  "repository": "lean4human/L4H-20261214-040737-AEE8-ThreePrimeMultipleRepresentationsInDenseSets",
+  "reviewer_operation": "site-review-flWxJFLhcLq9xQsTT-h_Qe6TGM4l35YqPHM6dhu3-MM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1973 年《Problems and Results on Combinatorial Number Theory》第 4 节印本第 124 页第二段前两句提出这个精确子问，式 (4.4) 及其后文字给出完整反例。取式 (4.4) 集合在 (n/2,n) 的截集。若其自然密度为 d>0，固定 c=d/4 后所有足够大的 n 均满足严格密度。三个素数表示会给出三个都在 (m/n,2m/n) 的不同素数，前两个素数会同除第三个素数对应的集合元素，且相距小于两倍，违背其素因子间距。由此得到某个固定 c、对任意 n₀ 均有一个 n>n₀ 和一个合格 A、对所有 m 至多两组，正是冻结正向命题的否定。1970 年印本第 127 页的正上密度例另给同方向结论。同页式 (19)–(20) 的倒数和充分条件和 1973 年式 (4.5) 均有不同假设或结论。1964 年印本第 646 页的两两最小公倍数主问仅用来说明来源关系。现行管理记录的 written-result、proved-in-source 及两条 prior-solution 引文与该文献覆盖范围相符。",
+  "source_digest": "d2cef9c6f4b05cb6451bd75b3462b0ea3fc3187a77ab1d7359934c0a09ec5767",
+  "target_id": "proposition"
+}
